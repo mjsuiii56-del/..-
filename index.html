@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إمساكية رمضان 1446 - رحم الله المرحومة حسيبة نجم</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+            color: #e2e8f0;
+        }
+        
+        .moon-bg {
+            position: fixed;
+            top: 50px;
+            left: 50px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #fbbf24 0%, #f59e0b 50%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+            z-index: 0;
+        }
+        
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .dedication {
+            background: rgba(220, 38, 38, 0.2);
+            border: 2px solid rgba(220, 38, 38, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-family: 'Amiri', serif;
+        }
+        
+        .dedication h2 {
+            color: #fbbf24;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .dedication p {
+            color: #fecaca;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+        
+        .ramadan-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #fbbf24, #f59e0b, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(251, 191, 36, 0.3);
+        }
+        
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1.2rem;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: rgba(30, 41, 59, 0.8);
+            color: #e2e8f0;
+            border: 2px solid rgba(251, 191, 36, 0.3);
+        }
+        
+        .btn.active {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #0f172a;
+            border-color: #fbbf24;
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(251, 191, 36, 0.3);
+        }
+        
+        .location-selector {
+            background: rgba(30, 41, 59, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+        
+        .location-selector label {
+            display: block;
+            margin-bottom: 10px;
+            color: #fbbf24;
+            font-weight: 600;
+        }
+        
+        .location-selector select {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 2px solid rgba(251, 191, 36, 0.3);
+            background: rgba(15, 23, 42, 0.8);
+            color: #e2e8f0;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .day-card {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(251, 191, 36, 0.2);
+            border-color: rgba(251, 191, 36, 0.5);
+        }
+        
+        .day-card:hover::before {
+            opacity: 1;
+        }
+        
+        .day-card.today {
+            background: rgba(251, 191, 36, 0.1);
+            border: 2px solid #fbbf24;
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.3);
+        }
+        
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+        }
+        
+        .day-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fbbf24;
+            font-family: 'Amiri', serif;
+        }
+        
+        .day-name {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+        
+        .gregorian-date {
+            background: rgba(251, 191, 36, 0.1);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #fbbf24;
+        }
+        
+        .prayer-times {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .prayer-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 12px;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .prayer-name {
+            color: #94a3b8;
+        }
+        
+        .prayer-time {
+            color: #fbbf24;
+            font-weight: 600;
+            font-family: 'Amiri', serif;
+        }
+        
+        .imsak-iftar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(251, 191, 36, 0.2);
+        }
+        
+        .time-box {
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.8);
+        }
+        
+        .time-box.imsak {
+            border: 2px solid #3b82f6;
+        }
+        
+        .time-box.iftar {
+            border: 2px solid #f59e0b;
+        }
+        
+        .time-label {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: #94a3b8;
+        }
+        
+        .time-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-family: 'Amiri', serif;
+        }
+        
+        .time-box.imsak .time-value { color: #60a5fa; }
+        .time-box.iftar .time-value { color: #fbbf24; }
+        
+        .sect-indicator {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .info-section {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+        
+        .info-section h3 {
+            color: #fbbf24;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        
+        .dua-list {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .dua-item {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 4px solid #fbbf24;
+        }
+        
+        .dua-item h4 {
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+        
+        .dua-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #e2e8f0;
+            margin-bottom: 10px;
+        }
+        
+        .dua-translation {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            border-top: 1px solid rgba(251, 191, 36, 0.2);
+            margin-top: 40px;
+        }
+        
+        .hidden { display: none; }
+        
+        @media (max-width: 768px) {
+            .ramadan-title { font-size: 2rem; }
+            .calendar-grid { grid-template-columns: 1fr; }
+            .prayer-times { grid-template-columns: 1fr; }
+            .imsak-iftar { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="moon-bg"></div>
+    
+    <div class="container">
+        <header>
+            <div class="dedication">
+                <h2>🤲 رحم الله روح المرحومة</h2>
+                <p><strong>حسيبة نجم</strong><br>
+                عقيلة المرحوم القاضي عبدالحسين محمد كاظم<br>
+                اللهم اغفر لها وارحمها وأسكنها فسيح جناتك</p>
+            </div>
+            
+            <h1 class="ramadan-title">🌙 إمساكية رمضان 1446 هـ</h1>
+            <p class="subtitle">مواقيت الصلاة والإمساك والإفطار لشهر رمضان المبارك</p>
+            <p style="color: #fbbf24; margin-top: 10px;">2025 ميلادي</p>
+        </header>
+        
+        <div class="location-selector">
+            <label>📍 اختر المدينة:</label>
+            <select id="citySelect" onchange="updateCity()">
+                <option value="baghdad">بغداد - العراق</option>
+                <option value="basra">البصرة - العراق</option>
+                <option value="najaf">النجف - العراق</option>
+                <option value="karbala">كربلاء - العراق</option>
+                <option value="makkah">مكة المكرمة</option>
+                <option value="madina">المدينة المنورة</option>
+                <option value="cairo">القاهرة</option>
+                <option value="amman">عمان</option>
+                <option value="beirut">بيروت</option>
+                <option value="dubai">دبي</option>
+            </select>
+        </div>
+        
+        <div class="controls">
+            <button class="btn active" onclick="showSect('sunni')">☀️ أهل السنة</button>
+            <button class="btn" onclick="showSect('shia')">🌙 الشيعة (الجعفرية)</button>
+            <button class="btn" onclick="showSect('both')">📊 المقارنة</button>
+        </div>
+        
+        <div id="calendarContainer">
+            <!-- Calendar will be generated here -->
+        </div>
+        
+        <div class="info-section">
+            <h3>🤲 أدعية رمضانية</h3>
+            <div class="dua-list">
+                <div class="dua-item">
+                    <h4>دعاء الإفطار</h4>
+                    <p class="dua-text">اللهم لك صمت وعلى رزقك أفطرت، ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله</p>
+                    <p class="dua-translation">اللهم إني صمت لأجلك، وإني أفطر على رزقك، فاغفر لي ما قدمت وما أخرت</p>
+                </div>
+                <div class="dua-item">
+                    <h4>دعاء السحور</h4>
+                    <p class="dua-text">اللهم بارك لنا في رجب وشعبان وبلغنا رمضان</p>
+                    <p class="dua-translation">نسأل الله أن يبارك لنا في هذه الأشهر وأن يبلغنا رمضان وهو راضٍ عنا</p>
+                </div>
+                <div class="dua-item">
+                    <h4>دعاء ليلة القدر</h4>
+                    <p class="dua-text">اللهم إنك عفو تحب العفو فاعفُ عني</p>
+                    <p class="dua-translation">اللهم إنك عفو كريم تحب العفو فاعفُ عني وعن والديّ وعن جميع المسلمين</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h3>📿 فضائل رمضان</h3>
+            <div class="dua-list">
+                <div class="dua-item">
+                    <h4>شهر الرحمة والمغفرة</h4>
+                    <p class="dua-text">"إذا دخل شهر رمضان فتحت أبواب الجنة وغلقت أبواب جهنم وسلسلت الشياطين"</p>
+                    <p class="dua-translation">رواه البخاري ومسلم - وهذا من فضائل هذا الشهر الكريم</p>
+                </div>
+                <div class="dua-item">
+                    <h4>ليلة القدر</h4>
+                    <p class="dua-text">"ليلة القدر خير من ألف شهر"</p>
+                    <p class="dua-translation">سورة القدر - وهي في العشر الأواخر من رمضان، والأرجح ليلة السابع والعشرين</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>تم إعداد هذه الإمساكية على روح المرحومة حسيبة نجم</p>
+            <p>اللهم اغفر لها ولوالديها وزوجها وأهلها وجميع موتى المسلمين</p>
+            <p style="margin-top: 15px; font-size: 0.9rem;">⚠️ المواقيت تقريبية - يرجى التأكد من الجهات الرسمية المحلية</p>
+        </footer>
+    </div>
+
+    <script>
+        // Generate stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Prayer times data for different cities (approximate for Ramadan 2025)
+        const citiesData = {
+            baghdad: {
+                name: 'بغداد',
+                baseTimes: {
+                    fajr: '04:45', sunrise: '06:10', dhuhr: '12:15', 
+                    asr: '03:30', maghrib: '06:05', isha: '07:25'
+                }
+            },
+            basra: {
+                name: 'البصرة',
+                baseTimes: {
+                    fajr: '04:40', sunrise: '06:05', dhuhr: '12:10', 
+                    asr: '03:25', maghrib: '06:00', isha: '07:20'
+                }
+            },
+            najaf: {
+                name: 'النجف',
+                baseTimes: {
+                    fajr: '04:48', sunrise: '06:12', dhuhr: '12:18', 
+                    asr: '03:32', maghrib: '06:08', isha: '07:28'
+                }
+            },
+            karbalaa: {
+                name: 'كربلاء',
+                baseTimes: {
+                    fajr: '04:47', sunrise: '06:11', dhuhr: '12:17', 
+                    asr: '03:31', maghrib: '06:07', isha: '07:27'
+                }
+            },
+            makkah: {
+                name: 'مكة المكرمة',
+                baseTimes: {
+                    fajr: '05:15', sunrise: '06:35', dhuhr: '12:25', 
+                    asr: '03:45', maghrib: '06:30', isha: '07:50'
+                }
+            },
+            madina: {
+                name: 'المدينة المنورة',
+                baseTimes: {
+                    fajr: '05:10', sunrise: '06:30', dhuhr: '12:20', 
+                    asr: '03:40', maghrib: '06:25', isha: '07:45'
+                }
+            },
+            cairo: {
+                name: 'القاهرة',
+                baseTimes: {
+                    fajr: '04:30', sunrise: '05:55', dhuhr: '12:05', 
+                    asr: '03:15', maghrib: '05:50', isha: '07:10'
+                }
+            },
+            amman: {
+                name: 'عمان',
+                baseTimes: {
+                    fajr: '04:50', sunrise: '06:15', dhuhr: '12:25', 
+                    asr: '03:35', maghrib: '06:15', isha: '07:35'
+                }
+            },
+            beirut: {
+                name: 'بيروت',
+                baseTimes: {
+                    fajr: '04:55', sunrise: '06:20', dhuhr: '12:30', 
+                    asr: '03:40', maghrib: '06:20', isha: '07:40'
+                }
+            },
+            dubai: {
+                name: 'دبي',
+                baseTimes: {
+                    fajr: '05:05', sunrise: '06:25', dhuhr: '12:30', 
+                    asr: '03:45', maghrib: '06:25', isha: '07:45'
+                }
+            }
+        };
+
+        let currentSect = 'sunni';
+        let currentCity = 'baghdad';
+
+        function adjustTime(time, minutes) {
+            const [h, m] = time.split(':').map(Number);
+            const date = new Date(2025, 0, 1, h, m + minutes);
+            return date.toTimeString().slice(0, 5);
+        }
+
+        function generateCalendar() {
+            const container = document.getElementById('calendarContainer');
+            const cityData = citiesData[currentCity];
+            const base = cityData.baseTimes;
+            
+            const days = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+            const ramadanStart = new Date(2025, 2, 1); // March 1, 2025
+            
+            let html = '';
+            
+            for (let i = 1; i <= 30; i++) {
+                const currentDate = new Date(ramadanStart);
+                currentDate.setDate(ramadanStart.getDate() + i - 1);
+                
+                const dayName = days[currentDate.getDay()];
+                const gregDate = currentDate.toLocaleDateString('ar-EG', {
+                    day: 'numeric', month: 'long', year: 'numeric'
+                });
+                
+                // Adjust times for each day (gradual shift)
+                const dayOffset = (i - 1) * 1; // 1 minute earlier each day
+                
+                // Sunni times
+                const sunniFajr = adjustTime(base.fajr, -dayOffset);
+                const sunniMaghrib = adjustTime(base.maghrib, -dayOffset);
+                const sunniIsha = adjustTime(base.isha, -dayOffset);
+                
+                // Shia times (slightly different calculation)
+                // Shia Fajr: 10-15 min earlier (twilight), Maghrib: same, Isha: 10-15 min later
+                const shiaFajr = adjustTime(sunniFajr, -10);
+                const shiaMaghrib = adjustTime(sunniMaghrib, 0);
+                const shiaIsha = adjustTime(sunniIsha, 10);
+                
+                // Imsak (10 min before Fajr)
+                const sunniImsak = adjustTime(sunniFajr, -10);
+                const shiaImsak = adjustTime(shiaFajr, -10);
+                
+                const isToday = i === 1; // Highlight first day as example
+                
+                html += `
+                    <div class="day-card ${isToday ? 'today' : ''}">
+                        ${currentSect === 'sunni' ? '<span class="sect-indicator">أهل السنة</span>' : 
+                          currentSect === 'shia' ? '<span class="sect-indicator">الشيعة</span>' : ''}
+                        
+                        <div class="day-header">
+                            <div>
+                                <div class="day-number">${i}</div>
+                                <div class="day-name">${dayName}</div>
+                            </div>
+                            <div class="gregorian-date">${gregDate}</div>
+                        </div>
+                `;
+                
+                if (currentSect === 'both') {
+                    // Show comparison
+                    html += `
+                        <div style="margin-bottom: 15px;">
+                            <h4 style="color: #fbbf24; margin-bottom: 10px;">☀️ أهل السنة</h4>
+                            <div class="prayer-times" style="margin-bottom: 15px;">
+                                <div class="prayer-row">
+                                    <span class="prayer-name">الإمساك</span>
+                                    <span class="prayer-time">${sunniImsak}</span>
+                                </div>
+                                <div class="prayer-row">
+                                    <span class="prayer-name">الفجر</span>
+                                    <span class="prayer-time">${sunniFajr}</span>
+                                </div>
+                                <div class="prayer-row">
+                                    <span class="prayer-name">الظهر</span>
+                                    <span class="prayer-time">${adjustTime(base.dhuhr, -dayOffset)}</span>
+                                </div>
+                                <div class="prayer-row">
+                                    <span class="prayer-name">العصر</span>
+                                    <span class="prayer-time">${adjustTime(base.asr, -dayOffset)}</span>
+                                </div>
+                                <div class="prayer-row">
+                                    <span class="prayer-name">المغرب</span>
+                                    <span class="prayer-time">${sunniMaghrib}</span>
+                                </div>
+                                <div class="prayer-row">
+                                    <span class="prayer-name">العشاء</span>
+                                    <span class="prayer-time">${sunniIsha}</span>
+                                </div>
+                            </div>
+                            
+                            <h4 style="color: #fbbf24; margin-bottom: 10px;">🌙 الشيعة (الجعفرية)</h4>
+                            <div class="prayer-times">
+                                <div class="prayer-row">
+                                    <span class="prayer-name">الإمساك</span>
+                                    <span class="prayer-time">${shiaImsak}</span>
+                                </div>
+                                <div class="prayer-row">
+                                    <span class="prayer-name">الفجر</span>
+                                    <span class="prayer-time">${shiaFajr}</span>
+                                </div>
+                                <div class="prayer-row">
+                                    <span class="prayer-name">الظهر</span>
+                                    <span class="prayer-time">${adjustTime(base.dhuhr, -dayOffset)}</span>
+                                </div>
+                                <div class="prayer-row">
+                                    <span class="prayer-name">العصر</span>
+                                    <span class="prayer-time">${adjustTime(base.asr, -dayOffset)}</span>
+                                </div>
+                                <div class="prayer-row">
+                                    <span class="prayer-name">المغرب/العشاء</span>
+                                    <span class="prayer-time">${shiaMaghrib}</span>
+                                </div>
+                                <div class="prayer-row">
+                                    <span class="prayer-name">العشاء</span>
+                                    <span class="prayer-time">${shiaIsha}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="imsak-iftar">
+                            <div class="time-box imsak">
+                                <div class="time-label">🌅 آخر وقت للإمساك</div>
+                                <div class="time-value">سنة: ${sunniFajr}<br>شيعة: ${shiaFajr}</div>
+                            </div>
+                            <div class="time-box iftar">
+                                <div class="time-label">🌙 وقت الإفطار</div>
+                                <div class="time-value">${sunniMaghrib}</div>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                } else {
+                    // Single sect view
+                    const times = currentSect === 'sunni' ? {
+                        imsak: sunniImsak, fajr: sunniFajr, maghrib: sunniMaghrib, isha: sunniIsha
+                    } : {
+                        imsak: shiaImsak, fajr: shiaFajr, maghrib: shiaMaghrib, isha: shiaIsha
+                    };
+                    
+                    html += `
+                        <div class="prayer-times">
+                            <div class="prayer-row">
+                                <span class="prayer-name">🌅 الإمساك</span>
+                                <span class="prayer-time">${times.imsak}</span>
+                            </div>
+                            <div class="prayer-row">
+                                <span class="prayer-name">🌄 الفجر</span>
+                                <span class="prayer-time">${times.fajr}</span>
+                            </div>
+                            <div class="prayer-row">
+                                <span class="prayer-name">☀️ الظهر</span>
+                                <span class="prayer-time">${adjustTime(base.dhuhr, -dayOffset)}</span>
+                            </div>
+                            <div class="prayer-row">
+                                <span class="prayer-name">🌤 العصر</span>
+                                <span class="prayer-time">${adjustTime(base.asr, -dayOffset)}</span>
+                            </div>
+                            <div class="prayer-row">
+                                <span class="prayer-name">🌆 المغرب</span>
+                                <span class="prayer-time">${times.maghrib}</span>
+                            </div>
+                            <div class="prayer-row">
+                                <span class="prayer-name">🌃 العشاء</span>
+                                <span class="prayer-time">${times.isha}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="imsak-iftar">
+                            <div class="time-box imsak">
+                                <div class="time-label">⏰ آخر وقت للسحور</div>
+                                <div class="time-value">${times.fajr}</div>
+                            </div>
+                            <div class="time-box iftar">
+                                <div class="time-label">🍽 وقت الإفطار</div>
+                                <div class="time-value">${times.maghrib}</div>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                }
+            }
+            
+            container.innerHTML = `<div class="calendar-grid">${html}</div>`;
+        }
+
+        function showSect(sect) {
+            currentSect = sect;
+            
+            // Update buttons
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            generateCalendar();
+        }
+
+        function updateCity() {
+            currentCity = document.getElementById('citySelect').value;
+            generateCalendar();
+        }
+
+        // Initialize
+        generateCalendar();
+    </script>
+</body>
+</html>
